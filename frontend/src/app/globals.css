@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+    --primary: #0f172a;
+    --primary-foreground: #f8fafc;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #ef4444;
+    --destructive-foreground: #f8fafc;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #0f172a;
+    --radius: 0.75rem;
+  }
+
+  html {
+    font-size: 18px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -0.011em;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Custom Sleek Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Professional White Card Surface */
+.card-white {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+/* High-Contrast Interactive Focus States */
+:focus-visible {
+  outline: 2px solid #0f172a !important;
+  outline-offset: 2px !important;
+}
+
+/* Pulsing Status Dot */
+.pulse-dot {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+}
+
+/* A/B Stream Split Curtain */
+.ab-split-box {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  background: #050811;
+}
+
+.ab-split-clip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ab-split-clip video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ab-split-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 12px 1px rgba(0, 0, 0, 0.8), 0 0 4px rgba(255, 255, 255, 0.8);
+  z-index: 20;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ab-split-handle-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.ab-split-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 30;
+  margin: 0;
+}
+
+/* Spatial Detection Canvas */
+.spatial-overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Multimodal Interactive Timeline */
+.timeline-track-row {
+  position: relative;
+  height: 28px;
+  background: rgba(248, 250, 252, 0.9);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.timeline-playhead-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+  z-index: 25;
+  pointer-events: none;
+  transition: left 0.05s linear;
+}
+
+.timeline-playhead-pin {
+  position: absolute;
+  top: -4px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Anomaly Heatmap Gradient */
+.heatmap-bar {
+  display: inline-block;
+  height: 100%;
+  transition: all 0.15s ease;
+}
+
+.heatmap-bar:hover {
+  filter: brightness(1.25);
+  transform: scaleY(1.1);
+}
+
+/* Operational Incident Triaging Queue */
+.triage-card-ack {
+  border-color: #10b981 !important;
+  background-color: #f0fdf4 !important;
+}
+
+.triage-card-esc {
+  border-color: #f43f5e !important;
+  background-color: #fff1f2 !important;
+}
+
+.triage-card-fp {
+  border-color: #94a3b8 !important;
+  background-color: #f8fafc !important;
+  opacity: 0.75;
+}
+
+/* Sidebar Workflow Stepper Navigation */
+.sidebar-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #64748b;
+  font-weight: 600;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  width: 100%;
+  text-align: left;
+}
+
+.sidebar-step-btn:hover:not(.step-locked) {
+  background: #596279;
+  color: #64748b;
+  border-color: #e2e8f0;
+}
+
+.sidebar-step-btn.step-active {
+  background: #596279;
+  border-color: #596279;
+  color: #ffffff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-step-btn.step-active .step-num {
+  background: #ffffff;
+  color: #64748b;
+  border-color: #ffffff;
+}
+
+.sidebar-step-btn.step-active .step-title {
+  color: #ffffff;
+}
+
+.sidebar-step-btn.step-active .step-sub {
+  color: #cbd5e1;
+}
+
+.sidebar-step-btn.step-completed .step-num {
+  background: #ffffff;
+  color: #596279;
+  border-color: #858686;
+}
+
+.sidebar-step-btn.step-locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sidebar-step-btn .step-num {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  background: #f8fafc;
+  color: #64748b;
+  flex-shrink: 0;
+  border: 1px solid #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.sidebar-step-btn .step-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1e293b;
+}
+
+.sidebar-step-btn .step-sub {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+}
+
+/* Scoped Typography / Markdown Styling for Reports */
+.prose {
+  color: #334155;
+  line-height: 1.7;
+  font-size: 0.9375rem;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  color: #0f172a;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose h1 { font-size: 1.35rem; }
+.prose h2 { font-size: 1.2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.35rem; }
+.prose h3 { font-size: 1.05rem; }
+.prose h4 { font-size: 0.95rem; }
+
+.prose p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose ul, .prose ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+
+.prose li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.prose code {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  border: 1px solid #e2e8f0;
+}
+
+.prose pre {
+  background-color: #0c101b;
+  color: #e2e8f0;
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #1e293b;
+}
+
+.prose pre code {
+  background-color: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+}
+
+.prose blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 0.875rem;
+  color: #64748b;
+  font-style: italic;
+  margin: 0.75rem 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.75rem;
+}
+
+.prose th, .prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 1.25rem 0;
+}

@@ -1,0 +1,55 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        TORCH_DEVICE: ${TORCH_DEVICE:-cpu}
+    container_name: drishti-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - VLM_API_KEY=${VLM_API_KEY:-}
+      - LOCAL_MODEL_DIR=/app/models
+      - HF_HOME=/app/.cache/huggingface
+      - TORCH_HOME=/app/.cache/torch
+      - YOLO_CONFIG_DIR=/app/.cache/ultralytics
+    volumes:
+      - ./output:/app/output
+      - ./uploads:/app/uploads
+      - ./test_data:/app/test_data
+      - ./sample_data:/app/sample_data
+      - ./models:/app/models
+      - ./.cache:/app/.cache
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/videos"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_BACKEND_URL: http://backend:8000
+        NEXT_PUBLIC_API_URL: ""
+    container_name: drishti-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://backend:8000
+      - NEXT_PUBLIC_API_URL=
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

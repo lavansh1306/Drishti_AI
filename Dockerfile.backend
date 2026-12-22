@@ -1,0 +1,58 @@
+# ==============================================================================
+# DRISHTI AI - Backend Dockerfile (FastAPI + Multimodal AI Pipeline)
+# Supports multi-arch CPU builds (default) and NVIDIA CUDA GPU builds.
+# ==============================================================================
+FROM python:3.12-slim
+
+ARG TORCH_DEVICE=cpu
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    UV_LINK_MODE=copy \
+    PATH="/app/.venv/bin:$PATH" \
+    HF_HOME="/app/.cache/huggingface" \
+    TORCH_HOME="/app/.cache/torch" \
+    YOLO_CONFIG_DIR="/app/.cache/ultralytics"
+
+# Install system dependencies required by FFmpeg, OpenCV, SoundFile, and Torch
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    libgl1 \
+    libglib2.0-0 \
+    libsndfile1 \
+    libgomp1 \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv package manager
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
+WORKDIR /app
+
+# Install Python dependencies first for layer caching
+COPY pyproject.toml uv.lock ./
+RUN if [ "$TORCH_DEVICE" = "gpu" ]; then \
+        uv sync --frozen --no-dev --no-install-project; \
+    else \
+        uv venv /app/.venv && \
+        uv pip install --python /app/.venv/bin/python --no-cache \
+            --torch-backend="$TORCH_DEVICE" -r pyproject.toml; \
+    fi && \
+    rm -rf /root/.cache
+
+# Copy backend source code and bundled YOLO weights
+COPY src/ ./src/
+COPY main.py dashboard.py evaluation.py ./
+COPY yolov8n.pt ./
+
+# Ensure runtime directories exist
+RUN mkdir -p /app/output /app/uploads /app/test_data /app/sample_data /app/models /app/.cache
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8000/api/videos >/dev/null || exit 1
+
+CMD ["python", "dashboard.py", "--host", "0.0.0.0", "--port", "8000"]

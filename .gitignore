@@ -1,0 +1,49 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# Environment variables & API keys
+.env
+.env.local
+.env.*.local
+
+
+
+
+# Output files
+output
+models/
+
+# docs
+docs/
+Video-Processing-Pipeline.md
+Stage1_Stage2_Presentation.md
+USER_FLOW_REPORT.md
+user_flow_report.md
+USER_FLOW.md
+user_flow.md
+
+# Logs
+*.log
+
+# Uploads
+uploads/
+test_data/
+
+# Frontend / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+
+.cache/
+*.pt
+models/
+output/
+uploads/

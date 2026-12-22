@@ -1,0 +1,196 @@
+{
+  "timestamp": "2026-11-14T06:07:54.519034+00:00",
+  "global_metrics": {
+    "localization": {
+      "total_gt": 15,
+      "total_pred": 31,
+      "map_tiou": 0.16249999999999998,
+      "precision": 0.13333333333333333,
+      "recall": 0.16666666666666666,
+      "f1_03": 0.2409722222222222,
+      "f1_05": 0.14027777777777778,
+      "f1_07": 0.14027777777777778,
+      "avg_mttd": 0.03125,
+      "avg_far_hr": 452.5369270427088
+    },
+    "frame": {
+      "total_frames": 373,
+      "tp": 49,
+      "fp": 168,
+      "tn": 107,
+      "fn": 49,
+      "accuracy": 0.41823056300268097,
+      "sensitivity": 0.5,
+      "specificity": 0.3890909090909091,
+      "precision": 0.22580645161290322,
+      "f1": 0.3111111111111111,
+      "mcc": -0.09895878721485583,
+      "auc_roc": 0.35760025836239223,
+      "pr_auc": 0.2946943217099125
+    },
+    "latency": {
+      "mean_dur": 46.468101749999995,
+      "mean_s1": 18.9855,
+      "mean_s2": 13.321375,
+      "mean_s3": 234.76975,
+      "mean_s4": 0.003375,
+      "mean_total": 267.08,
+      "mean_fps": 0.17457316159952074,
+      "mean_rtf": 5.747598673965631
+    },
+    "vlm_audit": {
+      "local_vlm": {
+        "provider_label": "Local SmolVLM-500M",
+        "projects_evaluated": 7,
+        "latency_per_keyframe": 5.814048433048432,
+        "delta_tau": 10.05,
+        "sensitivity": 0.5,
+        "grounding_verification": 0.35135135135135137,
+        "hallucination_rate": 0.6486486486486487,
+        "data_privacy": "100% On-Premise",
+        "isolation_note": "Local air-gapped; eliminates cloud video exposure"
+      },
+      "gemini": {
+        "provider_label": "Gemini API (Cloud)",
+        "projects_evaluated": 4,
+        "latency_per_keyframe": 1.4772596685082873,
+        "delta_tau": 10.9,
+        "sensitivity": 0.5555555555555556,
+        "grounding_verification": 0.7142857142857143,
+        "hallucination_rate": 0.2857142857142857,
+        "data_privacy": "External API",
+        "isolation_note": "Requires external transmission of frames"
+      }
+    },
+    "ablation": {
+      "configs": {
+        "A": {
+          "id": "A",
+          "label": "(A) Kinematic Only Baseline",
+          "latex_label": "Kinematic Baseline",
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_05": 0.0,
+          "auc_roc": 0.5959198583279466,
+          "pr_auc": 0.45748893359091675,
+          "pooled_auc_roc": 0.39385185185185184,
+          "pooled_pr_auc": 0.23910605721524836,
+          "far_hr": 289.7494684301206,
+          "mttd": 0.0
+        },
+        "B": {
+          "id": "B",
+          "label": "(B) Dual-Sensor (Vision + Audio)",
+          "latex_label": "Vision + Audio Telemetry",
+          "precision": 0.041666666666666664,
+          "recall": 0.041666666666666664,
+          "f1_05": 0.041666666666666664,
+          "auc_roc": 0.5976514213985189,
+          "pr_auc": 0.45874368789677994,
+          "pooled_auc_roc": 0.43911111111111106,
+          "pooled_pr_auc": 0.26210383987726044,
+          "far_hr": 253.4191817154076,
+          "mttd": 0.0
+        },
+        "C": {
+          "id": "C",
+          "label": "(C) Full Multimodal Proposed",
+          "latex_label": "\\textbf{Full Proposed Pipeline}",
+          "precision": 0.13333333333333333,
+          "recall": 0.16666666666666666,
+          "f1_05": 0.14027777777777778,
+          "auc_roc": 0.4676002583623922,
+          "pr_auc": 0.2946943217099125,
+          "pooled_auc_roc": 0.4590352504638219,
+          "pooled_pr_auc": 0.2822368824589201,
+          "far_hr": 452.5369270427088,
+          "mttd": 0.03125
+        }
+      },
+      "far_reduction_pct": -56.18214228125423,
+      "f1_gain": 0.14027777777777778
+    }
+  },
+  "projects_summary": [
+    {
+      "video_stem": "Another GTA jewelry store robbery caught on camera as police provide community support",
+      "duration_sec": 9.608345,
+      "localization_map_tiou": 0.0,
+      "localization_f1_05": 0.0,
+      "frame_auc_roc": 0.09999999999999998,
+      "frame_pr_auc": 0.0,
+      "latency_total_sec": 297.205,
+      "latency_rtf": 30.931965910882674
+    },
+    {
+      "video_stem": "Auto Vs Car Accident Caught By CCTV Cam Live Accidents in India Tirupati Traffic Police - Tirupati Police (480p, h264)",
+      "duration_sec": 110.839002,
+      "localization_map_tiou": 0.0,
+      "localization_f1_05": 0.0,
+      "frame_auc_roc": 0.21373850868232888,
+      "frame_pr_auc": 0.12593168803616522,
+      "latency_total_sec": 80.555,
+      "latency_rtf": 0.7267748585466334
+    },
+    {
+      "video_stem": "Road Safety_ What are the causes of this accident __ Cyberabad Traffic Police",
+      "duration_sec": 29.754875,
+      "localization_map_tiou": 0.1111111111111111,
+      "localization_f1_05": 0.0,
+      "frame_auc_roc": 0.4298642533936652,
+      "frame_pr_auc": 0.570572049991317,
+      "latency_total_sec": 60.105000000000004,
+      "latency_rtf": 2.020005125210575
+    },
+    {
+      "video_stem": "Theft1",
+      "duration_sec": 42.840816,
+      "localization_map_tiou": 0.4666666666666666,
+      "localization_f1_05": 0.5,
+      "frame_auc_roc": 0.6370614035087719,
+      "frame_pr_auc": 0.6305922185639861,
+      "latency_total_sec": 496.19499999999994,
+      "latency_rtf": 11.582295724712619
+    },
+    {
+      "video_stem": "Theft4",
+      "duration_sec": 76.57941,
+      "localization_map_tiou": 0.2222222222222222,
+      "localization_f1_05": 0.2222222222222222,
+      "frame_auc_roc": 0.7458521870286576,
+      "frame_pr_auc": 0.5616733824688952,
+      "latency_total_sec": 387.62699999999995,
+      "latency_rtf": 5.061765296964288
+    },
+    {
+      "video_stem": "atm-theft",
+      "duration_sec": 74.733333,
+      "localization_map_tiou": 0.0,
+      "localization_f1_05": 0.0,
+      "frame_auc_roc": 0.31999999999999995,
+      "frame_pr_auc": 0.0,
+      "latency_total_sec": 381.446,
+      "latency_rtf": 5.104094581195783
+    },
+    {
+      "video_stem": "sample_input",
+      "duration_sec": 5.0,
+      "localization_map_tiou": 0.0,
+      "localization_f1_05": 0.0,
+      "frame_auc_roc": 0.19999999999999996,
+      "frame_pr_auc": 0.0,
+      "latency_total_sec": 241.94400000000002,
+      "latency_rtf": 48.3888
+    },
+    {
+      "video_stem": "theft2",
+      "duration_sec": 22.389033,
+      "localization_map_tiou": 0.5,
+      "localization_f1_05": 0.4,
+      "frame_auc_roc": 0.21428571428571427,
+      "frame_pr_auc": 0.46878523461893656,
+      "latency_total_sec": 191.563,
+      "latency_rtf": 8.55610869839711
+    }
+  ]
+}

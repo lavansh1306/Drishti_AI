@@ -1,0 +1,34 @@
+# Python virtualenvs & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Git & docs
+.git/
+.gitignore
+docs/
+*.md
+!README.md
+
+# Local runtime data & weights (mounted via volumes at runtime)
+output/
+uploads/
+test_data/
+sample_data/
+models/
+.cache/
+*.log
+
+# Frontend artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/tsconfig.tsbuildinfo

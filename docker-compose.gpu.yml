@@ -1,0 +1,16 @@
+# NVIDIA GPU override for DRISHTI AI
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build -d
+
+services:
+  backend:
+    build:
+      args:
+        TORCH_DEVICE: gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
